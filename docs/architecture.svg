@@ -1,0 +1,347 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" style="background:#f8fafc; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <!-- Arrowhead markers -->
+    <marker id="arrow-default" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#64748b" />
+    </marker>
+    <marker id="arrow-flow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#0284c7" />
+    </marker>
+    <marker id="arrow-ticket" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#d97706" />
+    </marker>
+    <marker id="arrow-tax" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#059669" />
+    </marker>
+
+    <!-- Filters for subtle shadows -->
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <!-- ==================== TOP BAR & HEADER ==================== -->
+  <rect x="20" y="12" width="670" height="66" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)" />
+  <text x="35" y="38" font-size="20" font-weight="700" fill="#0f172a">ShopLedger System Architecture</text>
+  <text x="35" y="60" font-size="12" font-weight="500" fill="#64748b">Node/Express POS, Khata Credit Ledger &amp; GST Invoicing • Comprehensive Module Map &amp; Order Flow</text>
+
+  <!-- LEGEND -->
+  <rect x="705" y="12" width="475" height="66" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)" />
+  <text x="718" y="30" font-size="12" font-weight="700" fill="#334155">ARCHITECTURE LEGEND</text>
+  
+  <rect x="718" y="42" width="16" height="12" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="738" y="52" font-size="12" fill="#334155">Core Modules</text>
+
+  <rect x="830" y="42" width="16" height="12" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <text x="850" y="52" font-size="12" font-weight="600" fill="#b45309">Ticket: invoice.js</text>
+
+  <rect x="965" y="42" width="16" height="12" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+  <text x="985" y="52" font-size="12" font-weight="600" fill="#047857">Tax: tax.js</text>
+
+  <circle cx="1070" cy="48" r="8" fill="#0284c7" />
+  <text x="1070" y="52" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="1084" y="52" font-size="12" font-weight="600" fill="#0284c7">Order Flow</text>
+
+  <!-- ==================== SECTION 1: BROWSER UI (public/) ==================== -->
+  <rect x="20" y="90" width="220" height="520" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)" />
+  <rect x="20" y="90" width="220" height="34" rx="8" fill="#f1f5f9" />
+  <path d="M 20 116 L 20 124 L 240 124 L 240 116 Z" fill="#f1f5f9" />
+  <text x="32" y="112" font-size="14" font-weight="700" fill="#0f172a">Browser UI (public/)</text>
+
+  <!-- index.html -->
+  <rect x="32" y="134" width="196" height="135" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="42" y="154" font-size="13" font-weight="700" fill="#0369a1">public/index.html</text>
+  <text x="42" y="174" font-size="12" fill="#475569">Single Page Interface:</text>
+  <text x="42" y="194" font-size="12" fill="#334155">• POS New Order Drawer</text>
+  <text x="42" y="214" font-size="12" fill="#334155">• Order Register &amp; History</text>
+  <text x="42" y="234" font-size="12" fill="#334155">• Customer Khata Ledger</text>
+  <text x="42" y="254" font-size="12" fill="#334155">• Stock &amp; GST Audit Panel</text>
+
+  <!-- app.js -->
+  <rect x="32" y="280" width="196" height="205" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="42" y="300" font-size="13" font-weight="700" fill="#0369a1">public/js/app.js</text>
+  <text x="42" y="320" font-size="12" fill="#475569">Client Controller &amp; AJAX:</text>
+  <text x="42" y="340" font-size="12" fill="#334155">• get() / post() XHR helper</text>
+  <text x="42" y="360" font-size="12" fill="#334155">• updateCartPreview()</text>
+  <text x="42" y="380" font-size="12" fill="#334155">• place.onclick (POST /orders)</text>
+  <text x="42" y="400" font-size="12" fill="#334155">• cancelOrder() (POST /cancel)</text>
+  <text x="42" y="420" font-size="12" fill="#334155">• loadProducts() / loadOrders()</text>
+  <text x="42" y="440" font-size="12" fill="#334155">• loadCustomersDropdown()</text>
+  <text x="42" y="460" font-size="12" fill="#334155">• loadGstReconciliation()</text>
+  <text x="42" y="476" font-size="12" fill="#b91c1c">• Settle string amount bug</text>
+
+  <!-- style.css -->
+  <rect x="32" y="496" width="196" height="100" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="42" y="516" font-size="13" font-weight="700" fill="#0369a1">public/css/style.css</text>
+  <text x="42" y="536" font-size="12" fill="#475569">Responsive Styling:</text>
+  <text x="42" y="556" font-size="12" fill="#334155">• POS 2-column catalog grid</text>
+  <text x="42" y="576" font-size="12" fill="#334155">• Status &amp; stock alert pills</text>
+
+  <!-- ==================== SECTION 2: SERVER & ROUTES ==================== -->
+  <rect x="255" y="90" width="270" height="520" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)" />
+  <rect x="255" y="90" width="270" height="34" rx="8" fill="#f1f5f9" />
+  <path d="M 255 116 L 255 124 L 525 124 L 525 116 Z" fill="#f1f5f9" />
+  <text x="267" y="112" font-size="14" font-weight="700" fill="#0f172a">Server &amp; Routes (routes/)</text>
+
+  <!-- server.js -->
+  <rect x="267" y="134" width="246" height="78" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="277" y="152" font-size="13" font-weight="700" fill="#0f172a">server.js</text>
+  <text x="277" y="170" font-size="12" fill="#475569">Express 4.17.1 bootstrap on port 3000</text>
+  <text x="277" y="188" font-size="12" fill="#334155">• bodyParser.json(), static public/</text>
+  <text x="277" y="204" font-size="12" fill="#d97706">• GET /orders/:id/invoice view</text>
+
+  <!-- config.js -->
+  <rect x="267" y="218" width="246" height="62" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="277" y="236" font-size="13" font-weight="700" fill="#0f172a">config.js</text>
+  <text x="277" y="254" font-size="12" fill="#334155">• shop metadata, GSTIN (27...)</text>
+  <text x="277" y="270" font-size="12" fill="#334155">• tax.hsnSlabs, inventory, coupons</text>
+
+  <!-- routes/orders.js -->
+  <rect x="267" y="286" width="246" height="88" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
+  <text x="277" y="304" font-size="13" font-weight="700" fill="#0369a1">routes/orders.js</text>
+  <text x="277" y="322" font-size="12" font-weight="600" fill="#0284c7">• POST /api/orders (Order Desk)</text>
+  <text x="277" y="338" font-size="12" fill="#334155">• POST /api/orders/:id/cancel</text>
+  <text x="277" y="354" font-size="12" fill="#334155">• GET /api/orders (filtered list)</text>
+  <text x="277" y="370" font-size="12" fill="#334155">• GET /api/orders/:id</text>
+
+  <!-- routes/products.js -->
+  <rect x="267" y="380" width="246" height="66" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="277" y="398" font-size="13" font-weight="700" fill="#0f172a">routes/products.js</text>
+  <text x="277" y="418" font-size="12" fill="#334155">• GET /api/products (stock, GST)</text>
+  <text x="277" y="436" font-size="12" fill="#334155">• GET /api/coupons</text>
+
+  <!-- routes/customers.js -->
+  <rect x="267" y="452" width="246" height="68" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="277" y="470" font-size="13" font-weight="700" fill="#0f172a">routes/customers.js</text>
+  <text x="277" y="490" font-size="12" fill="#334155">• GET /api/customers (balances)</text>
+  <text x="277" y="508" font-size="12" fill="#334155">• POST /api/customers/:id/settle</text>
+
+  <!-- routes/reports.js -->
+  <rect x="267" y="526" width="246" height="74" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="277" y="544" font-size="13" font-weight="700" fill="#0f172a">routes/reports.js</text>
+  <text x="277" y="562" font-size="12" fill="#334155">• GET /api/reports/dashboard</text>
+  <text x="277" y="578" font-size="12" fill="#334155">• GET /api/reports/gst-reconciliation</text>
+  <text x="277" y="594" font-size="12" fill="#334155">• POST /api/pricing/preview</text>
+
+  <!-- ==================== SECTION 3: BUSINESS LOGIC (lib/) ==================== -->
+  <rect x="540" y="90" width="415" height="520" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)" />
+  <rect x="540" y="90" width="415" height="34" rx="8" fill="#f1f5f9" />
+  <path d="M 540 116 L 540 124 L 955 124 L 955 116 Z" fill="#f1f5f9" />
+  <text x="552" y="112" font-size="14" font-weight="700" fill="#0f172a">Business Logic Domain (lib/)</text>
+
+  <!-- lib/inventory.js -->
+  <rect x="552" y="134" width="190" height="96" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="562" y="152" font-size="13" font-weight="700" fill="#0f172a">lib/inventory.js</text>
+  <text x="562" y="170" font-size="12" fill="#334155">• check(products, items)</text>
+  <text x="562" y="188" font-size="12" fill="#334155">• reserve() (deducts stock)</text>
+  <text x="562" y="206" font-size="12" fill="#334155">• release() (reserved bug)</text>
+  <text x="562" y="222" font-size="12" fill="#475569">• find(), getSellableStock()</text>
+
+  <!-- lib/pricing.js -->
+  <rect x="552" y="236" width="190" height="88" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="562" y="254" font-size="13" font-weight="700" fill="#0f172a">lib/pricing.js</text>
+  <text x="562" y="272" font-size="12" fill="#334155">• computeTotals(items, code)</text>
+  <text x="562" y="290" font-size="12" fill="#334155">• subtotal(items)</text>
+  <text x="562" y="308" font-size="12" fill="#334155">• discount(subtotal, code)</text>
+  <text x="562" y="320" font-size="12" fill="#475569">• round2(n)</text>
+
+  <!-- lib/coupons.js -->
+  <rect x="552" y="330" width="190" height="88" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="562" y="348" font-size="13" font-weight="700" fill="#0f172a">lib/coupons.js</text>
+  <text x="562" y="366" font-size="12" fill="#334155">• validate(code, subtotal)</text>
+  <text x="562" y="384" font-size="12" fill="#334155">• calculateDiscount()</text>
+  <text x="562" y="402" font-size="12" fill="#334155">• normalizeCode(code)</text>
+  <text x="562" y="414" font-size="12" fill="#475569">• listActive(), getCoupon()</text>
+
+  <!-- lib/orders.js -->
+  <rect x="552" y="424" width="190" height="88" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="562" y="442" font-size="13" font-weight="700" fill="#0f172a">lib/orders.js</text>
+  <text x="562" y="460" font-size="12" fill="#334155">• add(db, orderData)</text>
+  <text x="562" y="478" font-size="12" fill="#334155">• cancel(db, id, reason)</text>
+  <text x="562" y="496" font-size="12" fill="#334155">• get(db, id)</text>
+  <text x="562" y="508" font-size="12" fill="#475569">• list(db, filters)</text>
+
+  <!-- lib/dates.js -->
+  <rect x="552" y="518" width="190" height="82" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="562" y="536" font-size="13" font-weight="700" fill="#0f172a">lib/dates.js</text>
+  <text x="562" y="556" font-size="12" fill="#334155">• today() (DD/MM/YYYY)</text>
+  <text x="562" y="574" font-size="12" fill="#334155">• normalizeDateKey()</text>
+  <text x="562" y="592" font-size="12" fill="#334155">• getFiscalYear()</text>
+
+  <!-- lib/invoice.js [TICKET MODULE HIGHLIGHT] -->
+  <rect x="752" y="134" width="190" height="110" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+  <rect x="752" y="134" width="190" height="24" rx="6" fill="#fef3c7" />
+  <text x="760" y="150" font-size="13" font-weight="800" fill="#b45309">★ lib/invoice.js [TICKET]</text>
+  <text x="760" y="172" font-size="12" font-weight="700" fill="#0f172a">• computeInvoiceFigures()</text>
+  <text x="760" y="188" font-size="12" fill="#b45309">  (Missing HSN slab, 18% fallback)</text>
+  <text x="760" y="206" font-size="12" font-weight="700" fill="#0f172a">• render(order)</text>
+  <text x="760" y="222" font-size="12" fill="#475569">  (HTML invoice &amp; warn banner)</text>
+  <text x="760" y="238" font-size="12" fill="#475569">• esc(s), round2(n)</text>
+
+  <!-- lib/tax.js [RELATED TAX MODULE HIGHLIGHT] -->
+  <rect x="752" y="250" width="190" height="96" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+  <rect x="752" y="250" width="190" height="24" rx="6" fill="#d1fae5" />
+  <text x="760" y="266" font-size="13" font-weight="800" fill="#047857">lib/tax.js [TAX ENGINE]</text>
+  <text x="760" y="288" font-size="12" font-weight="700" fill="#0f172a">• getRateForItem(item)</text>
+  <text x="760" y="304" font-size="12" fill="#047857">  (Resolves HSN via config)</text>
+  <text x="760" y="322" font-size="12" fill="#334155">• getSlabPercent(item)</text>
+  <text x="760" y="338" font-size="12" fill="#334155">• splitCgstSgst(taxAmount)</text>
+
+  <!-- lib/ledger.js -->
+  <rect x="752" y="352" width="190" height="96" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="760" y="370" font-size="13" font-weight="700" fill="#0f172a">lib/ledger.js</text>
+  <text x="760" y="388" font-size="12" fill="#334155">• chargeOrderToKhata()</text>
+  <text x="760" y="406" font-size="12" fill="#334155">• reverseOrderDebit()</text>
+  <text x="760" y="424" font-size="12" fill="#334155">• recordSettlement()</text>
+  <text x="760" y="440" font-size="12" fill="#475569">• findCustomer(), listCustomers()</text>
+
+  <!-- lib/reports.js -->
+  <rect x="752" y="454" width="190" height="74" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="760" y="472" font-size="13" font-weight="700" fill="#0f172a">lib/reports.js</text>
+  <text x="760" y="492" font-size="12" fill="#334155">• getDashboardSummary()</text>
+  <text x="760" y="512" font-size="12" font-weight="600" fill="#d97706">• getGstReconciliation()</text>
+
+  <!-- lib/store.js -->
+  <rect x="752" y="534" width="190" height="68" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="760" y="552" font-size="13" font-weight="700" fill="#0f172a">lib/store.js</text>
+  <text x="760" y="570" font-size="12" font-weight="600" fill="#0284c7">• read() &amp; write(db)</text>
+  <text x="760" y="588" font-size="12" fill="#334155">• appendAudit(db, act, det)</text>
+
+  <!-- ==================== SECTION 4: DATA STORE (data/db.json) ==================== -->
+  <rect x="970" y="90" width="210" height="520" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)" />
+  <rect x="970" y="90" width="210" height="34" rx="8" fill="#f1f5f9" />
+  <path d="M 970 116 L 970 124 L 1180 124 L 1180 116 Z" fill="#f1f5f9" />
+  <text x="982" y="112" font-size="14" font-weight="700" fill="#0f172a">Storage (data/db.json)</text>
+
+  <rect x="982" y="134" width="186" height="466" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="992" y="156" font-size="13" font-weight="700" fill="#0284c7">Single Flat JSON File</text>
+  <text x="992" y="176" font-size="12" fill="#475569">JSON Document Root:</text>
+  
+  <text x="992" y="202" font-size="12" font-weight="600" fill="#0f172a">• products[]</text>
+  <text x="1004" y="218" font-size="12" fill="#64748b">id, sku, hsn, price,</text>
+  <text x="1004" y="234" font-size="12" fill="#64748b">stock, reserved, reorder</text>
+
+  <text x="992" y="260" font-size="12" font-weight="600" fill="#0f172a">• orders[]</text>
+  <text x="1004" y="276" font-size="12" fill="#64748b">id, date, customer, items,</text>
+  <text x="1004" y="292" font-size="12" fill="#64748b">subtotal, tax, total, status</text>
+
+  <text x="992" y="318" font-size="12" font-weight="600" fill="#0f172a">• customers[]</text>
+  <text x="1004" y="334" font-size="12" fill="#64748b">id, name, creditLimit,</text>
+  <text x="1004" y="350" font-size="12" fill="#64748b">totalBilled, totalSettled</text>
+
+  <text x="992" y="376" font-size="12" font-weight="600" fill="#0f172a">• settlements[]</text>
+  <text x="1004" y="392" font-size="12" fill="#64748b">id, customerId, amount, mode</text>
+
+  <text x="992" y="418" font-size="12" font-weight="600" fill="#0f172a">• auditLog[]</text>
+  <text x="1004" y="434" font-size="12" fill="#64748b">ts, action, details (&lt;=100)</text>
+
+  <text x="992" y="460" font-size="12" font-weight="600" fill="#0f172a">• nextOrderId: 1009</text>
+  <text x="992" y="480" font-size="12" font-weight="600" fill="#0f172a">• nextSettlementId: 505</text>
+
+  <rect x="990" y="505" width="170" height="80" rx="4" fill="#fee2e2" stroke="#fca5a5" stroke-width="1" />
+  <text x="998" y="524" font-size="12" font-weight="700" fill="#991b1b">Concurrency Risk:</text>
+  <text x="998" y="542" font-size="12" fill="#7f1d1d">Sync fs writes; race</text>
+  <text x="998" y="558" font-size="12" fill="#7f1d1d">conditions during multi-user</text>
+  <text x="998" y="574" font-size="12" fill="#7f1d1d">POST requests.</text>
+
+  <!-- ==================== CROSS-MODULE CONNECTIONS ==================== -->
+  <!-- Server -> Invoice view -->
+  <path d="M 513 170 Q 640 160 742 165" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-ticket)" />
+  <text x="610" y="155" font-size="12" font-weight="600" fill="#d97706">GET /orders/:id/invoice</text>
+
+  <!-- Reports -> Invoice recon -->
+  <path d="M 752 475 Q 730 460 740 300 Q 745 230 752 205" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow-ticket)" />
+  <text x="670" y="240" font-size="12" fill="#d97706">recon audit</text>
+
+  <!-- Pricing -> Tax -->
+  <path d="M 742 270 L 752 270" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrow-tax)" />
+
+  <!-- Store -> db.json -->
+  <path d="M 942 570 L 980 570" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow-flow)" />
+
+  <!-- ==================== SECTION 5: STEP-BY-STEP ORDER PLACEMENT FLOW ==================== -->
+  <rect x="20" y="625" width="1160" height="162" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)" />
+  <rect x="20" y="625" width="1160" height="30" rx="8" fill="#f1f5f9" />
+  <path d="M 20 647 L 20 655 L 1180 655 L 1180 647 Z" fill="#f1f5f9" />
+  <text x="32" y="645" font-size="13" font-weight="700" fill="#0f172a">Step-by-Step Execution Trace: Placing an Order (POST /api/orders)</text>
+
+  <!-- Step 1 -->
+  <rect x="30" y="665" width="132" height="110" rx="6" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2" />
+  <circle cx="48" cy="683" r="11" fill="#0284c7" />
+  <text x="48" y="687" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="65" y="688" font-size="12" font-weight="700" fill="#0369a1">Submit Cart</text>
+  <text x="36" y="708" font-size="12" fill="#475569">UI: app.js</text>
+  <text x="36" y="724" font-size="12" fill="#334155">POST /api/orders</text>
+  <text x="36" y="740" font-size="12" fill="#64748b">{items, coupon,</text>
+  <text x="36" y="756" font-size="12" fill="#64748b">customerId, mode}</text>
+
+  <!-- Step 2 -->
+  <rect x="172" y="665" width="132" height="110" rx="6" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2" />
+  <circle cx="190" cy="683" r="11" fill="#0284c7" />
+  <text x="190" y="687" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="207" y="688" font-size="12" font-weight="700" fill="#0369a1">Load Snapshot</text>
+  <text x="178" y="708" font-size="12" fill="#475569">lib/store.js: read()</text>
+  <text x="178" y="724" font-size="12" fill="#334155">Reads data/db.json</text>
+  <text x="178" y="740" font-size="12" fill="#64748b">fs.readFileSync</text>
+  <text x="178" y="756" font-size="12" fill="#64748b">ensureStructure()</text>
+
+  <!-- Step 3 -->
+  <rect x="314" y="665" width="132" height="110" rx="6" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2" />
+  <circle cx="332" cy="683" r="11" fill="#0284c7" />
+  <text x="332" y="687" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="349" y="688" font-size="12" font-weight="700" fill="#0369a1">Validate Stock</text>
+  <text x="320" y="708" font-size="12" fill="#475569">lib/inventory.js</text>
+  <text x="320" y="724" font-size="12" fill="#334155">find() &amp; check()</text>
+  <text x="320" y="740" font-size="12" fill="#64748b">qty &gt;= sellable</text>
+  <text x="320" y="756" font-size="12" fill="#b91c1c">(rejects if out)</text>
+
+  <!-- Step 4 -->
+  <rect x="456" y="665" width="136" height="110" rx="6" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2" />
+  <circle cx="474" cy="683" r="11" fill="#0284c7" />
+  <text x="474" y="687" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="491" y="688" font-size="12" font-weight="700" fill="#0369a1">Price &amp; Tax</text>
+  <text x="462" y="708" font-size="12" fill="#475569">lib/pricing.js</text>
+  <text x="462" y="724" font-size="12" fill="#334155">computeTotals()</text>
+  <text x="462" y="740" font-size="12" fill="#64748b">coupons.validate()</text>
+  <text x="462" y="756" font-size="12" fill="#64748b">tax.getRateForItem()</text>
+
+  <!-- Step 5 -->
+  <rect x="602" y="665" width="136" height="110" rx="6" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2" />
+  <circle cx="620" cy="683" r="11" fill="#0284c7" />
+  <text x="620" y="687" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <text x="637" y="688" font-size="12" font-weight="700" fill="#0369a1">Khata Credit</text>
+  <text x="608" y="708" font-size="12" fill="#475569">lib/ledger.js</text>
+  <text x="608" y="724" font-size="12" fill="#334155">chargeOrderToKhata</text>
+  <text x="608" y="740" font-size="12" fill="#64748b">if mode == 'khata'</text>
+  <text x="608" y="756" font-size="12" fill="#64748b">check creditLimit</text>
+
+  <!-- Step 6 -->
+  <rect x="748" y="665" width="134" height="110" rx="6" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2" />
+  <circle cx="766" cy="683" r="11" fill="#0284c7" />
+  <text x="766" y="687" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+  <text x="783" y="688" font-size="12" font-weight="700" fill="#0369a1">Deduct Stock</text>
+  <text x="754" y="708" font-size="12" fill="#475569">lib/inventory.js</text>
+  <text x="754" y="724" font-size="12" fill="#334155">reserve(products)</text>
+  <text x="754" y="740" font-size="12" fill="#64748b">p.stock -= qty</text>
+  <text x="754" y="756" font-size="12" fill="#b45309">(cancel fails here)</text>
+
+  <!-- Step 7 -->
+  <rect x="892" y="665" width="136" height="110" rx="6" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2" />
+  <circle cx="910" cy="683" r="11" fill="#0284c7" />
+  <text x="910" y="687" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+  <text x="927" y="688" font-size="12" font-weight="700" fill="#0369a1">Append Order</text>
+  <text x="898" y="708" font-size="12" fill="#475569">lib/orders.js</text>
+  <text x="898" y="724" font-size="12" fill="#334155">add(db, orderData)</text>
+  <text x="898" y="740" font-size="12" fill="#64748b">id = nextOrderId++</text>
+  <text x="898" y="756" font-size="12" fill="#64748b">dates.today()</text>
+
+  <!-- Step 8 -->
+  <rect x="1038" y="665" width="134" height="110" rx="6" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5" />
+  <circle cx="1056" cy="683" r="11" fill="#059669" />
+  <text x="1056" y="687" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+  <text x="1073" y="688" font-size="12" font-weight="700" fill="#047857">Save &amp; Reply</text>
+  <text x="1044" y="708" font-size="12" fill="#475569">lib/store.js</text>
+  <text x="1044" y="724" font-size="12" fill="#047857">appendAudit()</text>
+  <text x="1044" y="740" font-size="12" fill="#047857">write(db) to JSON</text>
+  <text x="1044" y="756" font-size="12" font-weight="600" fill="#047857">HTTP 201 Created</text>
+</svg>
